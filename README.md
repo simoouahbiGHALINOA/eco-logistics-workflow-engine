@@ -1,48 +1,59 @@
-# eco-logistics-workflow-engine
+# ECO Logistics Workflow Engine
 
-A state-machine workflow engine with explicit transitions and immutable execution records.
+A small, dependency-free shipment lifecycle service. It validates each state change, records ordered movement events, and uses optimistic versions so concurrent operators cannot silently overwrite one another.
 
-## Domain
+## Shipment lifecycle
 
-This repository implements a concrete logistics operations design around shipments and movement records.
+```text
+created -> booked -> picked_up -> in_transit -> delivered
+   |          |          |
+   +----------+----------+-> cancelled
+```
 
-## Architecture
+`delivered` and `cancelled` are terminal. Pickup, transit, and delivery transitions require a location. Event times cannot move backwards.
 
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
+## Run locally
 
-## API
+Requires Node.js 20 or newer. No runtime or development dependencies are required.
 
-Start with:
-
-```powershell
+```sh
 npm ci
+npm run lint
+npm test
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /shipments`
-- `POST /shipments`
+The service listens on `http://127.0.0.1:4173`. Set `PORT` to change the port and `ECO_DATA_DIR` to change the JSON data directory (default: `.data/`).
 
-Example:
+## HTTP API
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/shipments
+- `GET /health` — service health
+- `GET /shipments` — list persisted shipments
+- `POST /shipments` — create a shipment
+- `GET /shipments/:id` — retrieve one shipment
+- `POST /shipments/:id/transitions` — perform an allowed state transition
+
+Create a shipment:
+
+```sh
+curl -X POST http://127.0.0.1:4173/shipments \
+  -H "content-type: application/json" \
+  -d '{"id":"S-1042","origin":"Rotterdam","destination":"Berlin","serviceLevel":"express"}'
 ```
 
-## Tests
+Advance it with the version returned by the API:
 
-```powershell
-npm ci
-npm test
-npm run check
+```sh
+curl -X POST http://127.0.0.1:4173/shipments/S-1042/transitions \
+  -H "content-type: application/json" \
+  -d '{"to":"booked","expectedVersion":0}'
 ```
 
-## Scope
+Transition requests accept `to`, `expectedVersion`, optional `location`, `note`, and an optional ISO-8601 `at` timestamp. Conflicting versions return `409`; invalid lifecycle changes return `422`.
 
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+## Design and scope
+
+The domain state machine is pure and independently testable. The HTTP adapter persists its shipment collection as JSON using serialized, atomic file replacement. See [the architecture notes](docs/architecture.md) and [the interactive project guide](https://simoouahbighalinoa.github.io/eco-logistics-workflow-engine/).
+
+This is a local service starter, not a hosted fleet-management platform. Authentication, external carrier integrations, and multi-host storage are outside its scope.
