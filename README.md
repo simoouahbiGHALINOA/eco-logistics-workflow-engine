@@ -75,13 +75,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 🚚 📦 🔁 ⚙️ 🧰 🍜 🐧 Logistics Workflow Engine
+## 🚚 Logistics Workflow Engine
 
-**About:** Shipment lifecycle workflow engine with validated logistics state transitions, movement-event history, optimistic versioning, and JSON API.
+**About 📦:** Shipment lifecycle workflow engine with validated logistics state transitions, 🔁 movement-event history, optimistic versioning, and JSON API. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-logistics-workflow-engine/](https://simoouahbighalinoa.github.io/eco-logistics-workflow-engine/)
+⚙️ **Website:** [https://simoouahbighalinoa.github.io/eco-logistics-workflow-engine/](https://simoouahbighalinoa.github.io/eco-logistics-workflow-engine/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🍜
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🐧 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
